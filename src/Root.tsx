@@ -1,18 +1,26 @@
 import "./index.css";
-import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
+import { Composition, Folder } from "remotion";
+import { MivCarAccidentAd } from "./miv-car-accident-ugc/Composition";
+import {
+  FPS,
+  HEIGHT,
+  TOTAL_DURATION_SECONDS,
+  WIDTH,
+} from "./miv-car-accident-ugc/tokens";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="MyComp"
-        component={MyComposition}
-        durationInFrames={60}
-        fps={30}
-        width={1280}
-        height={720}
-      />
+      <Folder name="MyInjuryValue">
+        <Composition
+          id="MivCarAccidentUgc"
+          component={MivCarAccidentAd}
+          durationInFrames={Math.round(TOTAL_DURATION_SECONDS * FPS)}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+        />
+      </Folder>
     </>
   );
 };
